@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Orlog Assistente iPhone</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1b2935;--tile:#263b4b;--gold:#edc56f;--txt:#f7f3e9;--muted:#bdc9d0;--line:#52697a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:18px 13px calc(40px + env(safe-area-inset-bottom))}h1{font-size:27px;margin:4px 0}h2{font-size:19px;color:var(--gold);margin:0 0 10px}.intro,.hint{color:var(--muted);line-height:1.45}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}input,select{width:100%;min-height:44px;padding:9px;border-radius:9px;border:1px solid var(--line);background:#101820;color:white;font:inherit}.dice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.die{background:#15232d;border:1px solid var(--line);border-radius:12px;padding:9px}.die-title{font-size:14px;color:var(--muted);margin:0 0 8px}.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.face{min-width:0;min-height:72px;padding:6px 2px;background:#263b4b;border:2px solid #61798a;border-radius:9px;color:white;font:13px -apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:manipulation}.face .symbol{font-size:29px;line-height:1.1}.face.selected{border:3px solid var(--gold);background:#594727;color:#ffe4a3}.options{display:flex;gap:12px;margin-top:8px}.options label{display:flex;align-items:center;gap:5px;margin:0}.options input{width:18px;min-height:18px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.action{min-height:48px;border:0;border-radius:10px;background:var(--gold);color:#241b0b;font-weight:700;font-size:15px}.secondary{background:#304657;color:white;border:1px solid var(--line)}.result{margin-top:12px;padding:13px;background:#302819;border:1px solid #987a42;border-radius:12px;line-height:1.5}.small{font-size:12px;color:var(--muted)}@media(min-width:620px){.dice{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>⚔️ Orlog Assistente</h1><p class="intro">Versione per iPhone. I pulsanti dei simboli sono già presenti nella pagina: non devono essere caricati o creati da JavaScript. Tocca una faccia per selezionarla.</p>
+<section class="panel"><h2>1 · Situazione</h2><div class="stats">
+<div><label for="hp">La tua salute</label><input id="hp" type="number" min="0" max="15" value="15"></div><div><label for="ohp">Salute avversario</label><input id="ohp" type="number" min="0" max="15" value="15"></div><div><label for="tokens">I tuoi gettoni</label><input id="tokens" type="number" min="0" value="0"></div><div><label for="otokens">Gettoni avversario</label><input id="otokens" type="number" min="0" value="0"></div></div>
+<div class="stats" style="margin-top:10px"><div><label for="phase">Fase del lancio</label><select id="phase"><option value="1">Primo lancio</option><option value="2">Secondo lancio</option><option value="3">Dadi definitivi</option></select></div><div><label for="first">Chi attacca per primo?</label><select id="first"><option value="me">Io</option><option value="opp">Avversario</option></select></div><div><label for="god">Favore disponibile</label><select id="god"><option value="thor">Thor</option><option value="idun">Idun</option><option value="vidar">Vidar</option><option value="none">Nessuno</option></select></div><div><label for="god2">Secondo favore</label><select id="god2"><option value="none">Nessuno</option><option value="thor">Thor</option><option value="idun">Idun</option><option value="vidar">Vidar</option></select></div></div></section>
+<section class="panel"><h2>2 · I tuoi dadi</h2><p class="hint">Per ogni dado tocca il simbolo che vedi sulla faccia superiore. Il simbolo selezionato diventa dorato.</p><div class="dice" id="mine">
+<div class="die"><p class="die-title">Dado 1</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="1" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="1" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="1" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="1" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="1" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="1" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold1"> Bordo oro</label><label><input type="checkbox" id="lock1"> Già bloccato</label></div></div>
+<div class="die"><p class="die-title">Dado 2</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="2" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="2" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="2" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="2" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="2" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="2" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold2"> Bordo oro</label><label><input type="checkbox" id="lock2"> Già bloccato</label></div></div>
+<div class="die"><p class="die-title">Dado 3</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="3" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="3" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="3" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="3" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="3" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="3" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold3"> Bordo oro</label><label><input type="checkbox" id="lock3"> Già bloccato</label></div></div>
+<div class="die"><p class="die-title">Dado 4</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="4" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="4" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="4" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="4" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="4" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="4" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold4"> Bordo oro</label><label><input type="checkbox" id="lock4"> Già bloccato</label></div></div>
+<div class="die"><p class="die-title">Dado 5</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="5" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="5" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="5" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="5" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="5" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="5" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold5"> Bordo oro</label><label><input type="checkbox" id="lock5"> Già bloccato</label></div></div>
+<div class="die"><p class="die-title">Dado 6</p><div class="faces">
+<button type="button" class="face selected" data-side="me" data-die="6" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="me" data-die="6" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="me" data-die="6" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="me" data-die="6" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="me" data-die="6" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="me" data-die="6" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div><div class="options"><label><input type="checkbox" id="gold6"> Bordo oro</label><label><input type="checkbox" id="lock6"> Già bloccato</label></div></div>
+</div></section>
+<section class="panel"><h2>3 · Dadi dell'avversario</h2><p class="hint">Inserisci le facce già visibili; lascia ? per quelle che non conosci.</p><div class="dice" id="enemy">
+<div class="die"><p class="die-title">Dado avversario 1</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="1" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="1" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="1" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="1" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="1" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="1" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+<div class="die"><p class="die-title">Dado avversario 2</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="2" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="2" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="2" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="2" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="2" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="2" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+<div class="die"><p class="die-title">Dado avversario 3</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="3" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="3" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="3" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="3" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="3" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="3" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+<div class="die"><p class="die-title">Dado avversario 4</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="4" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="4" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="4" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="4" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="4" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="4" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+<div class="die"><p class="die-title">Dado avversario 5</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="5" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="5" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="5" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="5" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="5" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="5" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+<div class="die"><p class="die-title">Dado avversario 6</p><div class="faces">
+<button type="button" class="face selected" data-side="enemy" data-die="6" data-face="unknown"><span class="symbol">?</span><span>?</span></button>
+<button type="button" class="face" data-side="enemy" data-die="6" data-face="axe"><span class="symbol">🪓</span><span>Ascia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="6" data-face="arrow"><span class="symbol">➶</span><span>Freccia</span></button>
+<button type="button" class="face" data-side="enemy" data-die="6" data-face="helm"><span class="symbol">⛑</span><span>Elmo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="6" data-face="shield"><span class="symbol">🛡</span><span>Scudo</span></button>
+<button type="button" class="face" data-side="enemy" data-die="6" data-face="hand"><span class="symbol">✋</span><span>Mano</span></button>
+</div></div>
+</div></section>
+<section class="panel"><h2>4 · Analisi</h2><div class="actions"><button class="action" id="analyze" type="button">Analizza la situazione</button><button class="action secondary" id="reset" type="button">Azzera</button></div><p id="status" role="status" class="small">Caricamento dei controlli…</p><div id="result" aria-live="polite"></div><p class="small">Nota: il consiglio è euristico e non garantisce la vittoria. L'app non legge automaticamente lo schermo: devi inserire le facce e i gettoni.</p></section>
+</main>
+<script>
+(function(){
+'use strict';
+var selected={me:['?','?','?','?','?','?'],enemy:['?','?','?','?','?','?']};
+var labels={unknown:'Non inserito',axe:'Ascia',arrow:'Freccia',helm:'Elmo',shield:'Scudo',hand:'Mano'};
+function setStatus(msg){var el=document.getElementById('status');if(el)el.textContent=msg;}
+function choose(button){
+  var side=button.getAttribute('data-side');
+  var idx=parseInt(button.getAttribute('data-die'),10)-1;
+  var face=button.getAttribute('data-face');
+  if(!selected[side]||idx<0||idx>5)return;
+  selected[side][idx]=(face==='unknown'?'?':face);
+  document.querySelectorAll('.face[data-side="'+side+'"][data-die="'+(idx+1)+'"]').forEach(function(el){el.classList.remove('selected');});
+  button.classList.add('selected');
+  setStatus((side==='me'?'Dado tuo ':'Dado avversario ')+(idx+1)+': '+(labels[face]||face));
+}
+Array.prototype.forEach.call(document.querySelectorAll('button.face'),function(button){
+  button.addEventListener('click',function(event){event.preventDefault();choose(button);});
+  button.addEventListener('touchend',function(event){event.preventDefault();choose(button);},{passive:false});
+});
+function num(id,max){var el=document.getElementById(id);var x=el?Number(el.value)||0:0;return Math.max(0,Math.min(max||999,x));}
+function counts(arr,side){var c={axe:0,arrow:0,helm:0,shield:0,hand:0,gold:0,known:0};arr.forEach(function(f,i){if(f!=='?'){c[f]++;c.known++;}if(side==='me'){var g=document.getElementById('gold'+(i+1));if(g&&g.checked)c.gold++;}});return c;}
+function analyze(){
+ var a=counts(selected.me,'me'),b=counts(selected.enemy,'enemy'),hp=num('hp',15),ohp=num('ohp',15),tok=num('tokens'),oppTok=num('otokens'),phase=num('phase',3),keep=[],reroll=[];
+ for(var i=0;i<6;i++){
+  var f=selected.me[i],score=0;
+  if(f==='axe')score=1.1-b.helm*.22; if(f==='arrow')score=1.05-b.shield*.22;
+  if(f==='helm')score=.6+Math.min(2,b.axe)*.3; if(f==='shield')score=.6+Math.min(2,b.arrow)*.3;
+  if(f==='hand')score=.85+(oppTok>0?.25:0);
+  var gold=document.getElementById('gold'+(i+1)),lock=document.getElementById('lock'+(i+1));
+  if(gold&&gold.checked)score+=tok<8?1.1:.6;
+  if(hp<=5&&(f==='helm'||f==='shield'))score+=.5; if(ohp<=4&&(f==='axe'||f==='arrow'))score+=.8;
+  if((lock&&lock.checked)||phase===3||score>=1.05)keep.push(i+1);else reroll.push(i+1);
+ }
+ var dm=Math.max(0,a.axe-b.helm)+Math.max(0,a.arrow-b.shield),de=Math.max(0,b.axe-a.helm)+Math.max(0,b.arrow-a.shield),after=tok+a.gold+a.hand;
+ var gods=[document.getElementById('god').value,document.getElementById('god2').value],txt='Nessun favore selezionato.';
+ if(gods.indexOf('thor')!==-1){var d=after>=12?8:after>=8?5:after>=4?2:0;txt=d?'Thor: con i gettoni stimati puoi arrivare alla soglia di '+d+' danni.':'Thor: non hai ancora gettoni sufficienti per la prima soglia.';}
+ else if(gods.indexOf('idun')!==-1)txt='Idun: considera la cura se hai perso salute; verifica il costo del livello nel gioco.';
+ else if(gods.indexOf('vidar')!==-1)txt='Vidar: può essere utile contro gli elmi avversari; verifica il livello acquistabile.';
+ var out=document.getElementById('result');
+ out.innerHTML='<div class="result"><b>Consiglio</b><p><b>Da tenere:</b> '+(keep.length?keep.join(', '):'nessuno')+'<br><b>Da rilanciare:</b> '+(phase===3?'nessuno: lancio concluso':(reroll.length?reroll.join(', '):'nessuno'))+'</p><p>Danni base stimati: tu '+dm+' · avversario '+de+'<br>Gettoni stimati dopo i dadi noti: '+after+'</p><p>'+txt+'</p><p>'+(a.known<6||b.known<6?'Attenzione: alcune facce non sono note, quindi la stima è parziale.':'Tutte le facce sono state inserite.')+'</p></div>';
+ setStatus('Analisi completata.');
+}
+function reset(){selected.me=['?','?','?','?','?','?'];selected.enemy=['?','?','?','?','?','?'];document.querySelectorAll('.face').forEach(function(b){b.classList.toggle('selected',b.getAttribute('data-face')==='unknown');});document.querySelectorAll('input[type="checkbox"]').forEach(function(x){x.checked=false;});['hp','ohp'].forEach(function(id){document.getElementById(id).value=15;});['tokens','otokens'].forEach(function(id){document.getElementById(id).value=0;});document.getElementById('phase').value='1';document.getElementById('result').innerHTML='';setStatus('Dati azzerati.');}
+document.getElementById('analyze').addEventListener('click',function(e){e.preventDefault();analyze();});
+document.getElementById('reset').addEventListener('click',function(e){e.preventDefault();reset();});
+setStatus('Controlli attivi: tocca un simbolo per selezionarlo.');
+})();
+</script></body></html>
